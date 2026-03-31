@@ -1,0 +1,9 @@
+1774879296: mosquitto version 2.0.11 starting
+1774879296: Config loaded from config/mosquitto.conf.
+1774879296: Opening ipv4 listen socket on port 1883.
+1774879296: Opening ipv6 listen socket on port 1883.
+1774879296: Opening ipv4 listen socket on port 8883.
+1774879296: Opening ipv6 listen socket on port 8883.
+1774879296: mosquitto version 2.0.11 running
+1774879307: mosquitto version 2.0.11 terminating
+1774879307: Saving in-memory database to /home/ubuntu/TP_MQTT_Securise/data//mosquitto.db.

@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  mqtt-broker:
+    image: eclipse-mosquitto:2.0
+    container_name: mqtt-broker-tp
+    ports:
+      - "1883:1883"
+      - "8883:8883"
+      - "9001:9001"
+    volumes:
+      - ./config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./config/passwd:/mosquitto/config/passwd:ro
+      - ./config/acl:/mosquitto/config/acl:ro
+      - ./certs:/mosquitto/certs:ro
+      - ./data:/mosquitto/data
+    restart: always
+
+networks:
+  default:
+    name: mqtt-network

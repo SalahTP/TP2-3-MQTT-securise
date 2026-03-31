@@ -1,0 +1,7 @@
+# ACL pour le TP
+user user1
+topic readwrite test/#
+topic read maison/temperature
+
+# Interdire l'accès aux topics $SYS pour les clients non-admin
+topic deny $SYS/#

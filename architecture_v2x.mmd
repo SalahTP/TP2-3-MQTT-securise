@@ -1,0 +1,27 @@
+graph TD
+    subgraph "Véhicule Connecté (In-Vehicle Network)"
+        ECU1[ECU Freinage] --> CAN[CAN Bus]
+        ECU2[ECU Moteur] --> CAN
+        CAN --> Gateway[Passerelle Sécurisée / IDS]
+        Gateway --> OBU[On-Board Unit]
+    end
+
+    subgraph "Environnement V2X"
+        OBU -- "V2V (DSRC/C-V2X)" <--> Vehicule2[Autre Véhicule]
+        OBU -- "V2I (5G/ITS-G5)" <--> RSU[Infrastructure Routière / RSU]
+    end
+
+    subgraph "Cloud & Services (V2N)"
+        OBU -- "MQTT sur TLS (Port 8883)" <--> Broker[Broker MQTT Sécurisé]
+        RSU -- "MQTT sur TLS" <--> Broker
+        Broker <--> Backend[Serveur Backend / Traitement Data]
+        Broker <--> PKI[Infrastructure PKI / Certificats]
+    end
+
+    classDef secure fill:#d4edda,stroke:#28a745,stroke-width:2px;
+    classDef critical fill:#f8d7da,stroke:#dc3545,stroke-width:2px;
+    classDef cloud fill:#cce5ff,stroke:#004085,stroke-width:2px;
+
+    class Gateway,Broker,PKI secure;
+    class CAN,ECU1,ECU2 critical;
+    class Backend cloud;

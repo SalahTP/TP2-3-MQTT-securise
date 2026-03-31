@@ -1,0 +1,39 @@
+graph TD
+    subgraph "Client MQTT"
+        Client[Client IoT user1]
+    end
+
+    subgraph "Broker MQTT Sécurisé"
+        subgraph "Mosquitto Broker"
+            Port1884(Port 1884 - MQTT/TCP)
+            Port8884(Port 8884 - MQTT/TLS)
+            Config[mosquitto.conf]
+            Passwd[passwd user1]
+            ACL[acl topics]
+            Certs[certs/ CA, Server.crt, Server.key]
+        end
+    end
+
+    Client -- "Connexion TCP (Port 1884)" --> Port1884
+    Client -- "Connexion TLS (Port 8884)" --> Port8884
+
+    Port1884 -- "Vérifie" --> Config
+    Port8884 -- "Vérifie" --> Config
+
+    Config -- "Utilise" --> Passwd
+    Config -- "Utilise" --> ACL
+    Config -- "Utilise" --> Certs
+
+    style Client fill:#f9f,stroke:#333,stroke-width:2px
+    style Port1884 fill:#add8e6,stroke:#333,stroke-width:2px
+    style Port8884 fill:#90ee90,stroke:#333,stroke-width:2px
+    style Config fill:#ffe4e1,stroke:#333,stroke-width:2px
+    style Passwd fill:#fffacd,stroke:#333,stroke-width:2px
+    style ACL fill:#afeeee,stroke:#333,stroke-width:2px
+    style Certs fill:#ffb6c1,stroke:#333,stroke-width:2px
+
+    classDef secure fill:#d4edda,stroke:#28a745,stroke-width:2px;
+    classDef config_file fill:#fff3cd,stroke:#ffc107,stroke-width:2px;
+
+    class Port8884 secure;
+    class Config,Passwd,ACL,Certs config_file;
